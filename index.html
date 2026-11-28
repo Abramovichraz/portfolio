@@ -93,6 +93,55 @@
         </div>
     </nav>
 
+    <!-- Showcase: a vanilla port of Aceternity's ContainerScroll. The card
+         tilts up from 20deg and settles as the section scrolls through. -->
+    <section id="showcase" class="scroll-showcase" aria-labelledby="showcase-title">
+        <div class="scroll-showcase__container">
+            <div class="scroll-showcase__stage">
+                <div class="scroll-showcase__header">
+                    <p class="scroll-showcase__eyebrow">From my public Playwright suite</p>
+                    <h2 id="showcase-title" class="scroll-showcase__title">Automation in Action</h2>
+                </div>
+                <div class="scroll-showcase__card">
+                    <div class="scroll-showcase__screen">
+                        <div class="editor">
+                            <div class="editor__bar">
+                                <span class="editor__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                                <span class="editor__tab">WikipediaTests.cs</span>
+                                <span class="editor__meta">C# · NUnit · Playwright</span>
+                            </div>
+                            <p class="editor__path">wikipedia-playwright-tests / Tests / WikipediaTests.cs</p>
+                            <pre class="editor__code" tabindex="0" aria-label="C# test: compares the Debugging features section between the Wikipedia UI and API"><code><span class="code-line" data-line="22">    <span class="tk-attr">[Test]</span></span>
+<span class="code-line" data-line="23">    <span class="tk-kw">public</span> <span class="tk-kw">async</span> <span class="tk-type">Task</span> <span class="tk-fn">DebuggingFeatures_UiAndApi_ShouldHaveEqualUniqueWordCounts</span>()</span>
+<span class="code-line" data-line="24">    {</span>
+<span class="code-line" data-line="25">        <span class="tk-kw">var</span> articlePage = <span class="tk-kw">new</span> <span class="tk-fn">WikipediaArticlePage</span>(<span class="tk-type">Page</span>);</span>
+<span class="code-line" data-line="26">        <span class="tk-kw">await</span> articlePage.<span class="tk-fn">OpenAsync</span>();</span>
+<span class="code-line" data-line="27"></span>
+<span class="code-line" data-line="28">        <span class="tk-kw">using</span> <span class="tk-kw">var</span> httpClient = <span class="tk-kw">new</span> <span class="tk-fn">HttpClient</span>();</span>
+<span class="code-line" data-line="29">        <span class="tk-kw">var</span> apiClient = <span class="tk-kw">new</span> <span class="tk-fn">WikipediaApiClient</span>(httpClient);</span>
+<span class="code-line" data-line="30"></span>
+<span class="code-line" data-line="31">        <span class="tk-kw">var</span> uiResult = <span class="tk-kw">await</span> articlePage.<span class="tk-fn">GetDebuggingFeaturesSectionAsync</span>();</span>
+<span class="code-line" data-line="32">        <span class="tk-kw">var</span> apiResult = <span class="tk-kw">await</span> apiClient.<span class="tk-fn">GetDebuggingFeaturesSectionAsync</span>();</span>
+<span class="code-line" data-line="33"></span>
+<span class="code-line" data-line="34">        <span class="tk-type">TestContext</span>.<span class="tk-fn">WriteLine</span>(<span class="tk-str">$"UI normalized text: {uiResult.NormalizedText}"</span>);</span>
+<span class="code-line" data-line="35">        <span class="tk-type">TestContext</span>.<span class="tk-fn">WriteLine</span>(<span class="tk-str">$"API normalized text: {apiResult.NormalizedText}"</span>);</span>
+<span class="code-line" data-line="36">        <span class="tk-type">TestContext</span>.<span class="tk-fn">WriteLine</span>(<span class="tk-str">$"UI unique words: {uiResult.UniqueWordCount}"</span>);</span>
+<span class="code-line" data-line="37">        <span class="tk-type">TestContext</span>.<span class="tk-fn">WriteLine</span>(<span class="tk-str">$"API unique words: {apiResult.UniqueWordCount}"</span>);</span>
+<span class="code-line" data-line="38"></span>
+<span class="code-line" data-line="39">        <span class="tk-type">Assert</span>.<span class="tk-fn">That</span>(uiResult.<span class="tk-type">UniqueWordCount</span>, <span class="tk-type">Is</span>.<span class="tk-fn">EqualTo</span>(apiResult.<span class="tk-type">UniqueWordCount</span>),</span>
+<span class="code-line" data-line="40">            <span class="tk-str">"The UI and API unique word counts for the Debugging features section should match after normalization."</span>);</span>
+<span class="code-line" data-line="41">    }</span></code></pre>
+                            <div class="editor__status">
+                                <span>Checks the UI against the API: the same section, normalized, must have the same unique word count.</span>
+                                <a href="https://github.com/Abramovichraz/wikipedia-playwright-tests/blob/main/WikipediaPlaywrightTests/Tests/WikipediaTests.cs#L22-L41" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- About Section -->
     <section id="about" class="about-section">
         <div class="section-container">

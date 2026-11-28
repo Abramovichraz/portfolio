@@ -666,6 +666,215 @@ body {
     border-radius: 2px;
 }
 
+/* Scroll Showcase
+   A vanilla port of Aceternity's ContainerScroll. Sizes mirror the original
+   Tailwind classes; script.js drives the card's tilt and scale and the
+   header's lift from scroll. The resting state here is flat, so the card
+   still reads correctly if the script never runs. */
+.scroll-showcase__container {
+    height: 60rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 0.5rem;
+}
+
+.scroll-showcase__stage {
+    position: relative;
+    width: 100%;
+    padding: 2.5rem 0;
+    perspective: 1000px;
+}
+
+.scroll-showcase__header {
+    max-width: 64rem;
+    margin: 0 auto;
+    text-align: center;
+    will-change: transform;
+}
+
+.scroll-showcase__eyebrow {
+    color: #00ff88;
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.scroll-showcase__title {
+    color: #00d4ff;
+    font-size: 2.25rem;
+    font-weight: 700;
+    line-height: 1.1;
+    text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+.scroll-showcase__card {
+    max-width: 64rem;
+    width: 100%;
+    height: 30rem;
+    margin: -3rem auto 0;
+    padding: 0.5rem;
+    border: 4px solid rgba(0, 212, 255, 0.3);
+    border-radius: 30px;
+    background: #12141f;
+    box-shadow: 0 0 #0000004d, 0 9px 20px #0000004a, 0 37px 37px #00000042,
+                0 84px 50px #00000026, 0 149px 60px #0000000a, 0 233px 65px #00000003,
+                0 0 60px rgba(0, 212, 255, 0.12);
+    will-change: transform;
+}
+
+.scroll-showcase__screen {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: #18181b;
+}
+
+.editor {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.editor__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.9rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 0.78rem;
+}
+
+.editor__dots {
+    display: inline-flex;
+    gap: 0.35rem;
+}
+
+.editor__dots i {
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: #ff0080;
+}
+
+.editor__dots i:nth-child(2) { background: #dff77a; }
+.editor__dots i:nth-child(3) { background: #00ff88; }
+
+.editor__tab {
+    color: #e0e0e0;
+    padding: 0.2rem 0.7rem;
+    border: 1px solid rgba(0, 212, 255, 0.25);
+    border-radius: 6px;
+    background: rgba(0, 212, 255, 0.1);
+}
+
+.editor__meta {
+    margin-left: auto;
+    color: #8a93a6;
+}
+
+.editor__path {
+    padding: 0.5rem 0.9rem 0;
+    color: #8a93a6;
+    font-size: 0.72rem;
+}
+
+.editor__code {
+    flex: 1;
+    margin: 0;
+    padding: 0.75rem 0.9rem;
+    overflow: auto;
+    color: #c8d6e5;
+    font-family: inherit;
+    font-size: 0.68rem;
+    line-height: 1.65;
+}
+
+.editor__code:focus-visible {
+    outline: 2px solid #00d4ff;
+    outline-offset: -2px;
+}
+
+.code-line::before {
+    content: attr(data-line);
+    display: inline-block;
+    width: 2.5ch;
+    margin-right: 1.5ch;
+    color: #6b7489;
+    text-align: right;
+    user-select: none;
+}
+
+.tk-kw { color: #ff5fa8; }
+.tk-type { color: #00d4ff; }
+.tk-fn { color: #dff77a; }
+.tk-str { color: #00ff88; }
+.tk-attr { color: #7dd3fc; }
+
+.editor__status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+    padding: 0.6rem 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    color: #b0b0b0;
+    font-size: 0.72rem;
+}
+
+.editor__status a {
+    color: #00d4ff;
+    text-decoration: none;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.editor__status a:hover,
+.editor__status a:focus-visible {
+    color: #00ff88;
+}
+
+/* On a phone the tab already names the file: drop the duplicate path and the
+   stack label so the bar stays on one line and the code gets the room. */
+@media (max-width: 600px) {
+    .editor__meta,
+    .editor__path {
+        display: none;
+    }
+}
+
+@media (min-width: 768px) {
+    .scroll-showcase__container {
+        height: 80rem;
+        padding: 5rem;
+    }
+
+    .scroll-showcase__stage {
+        padding: 10rem 0;
+    }
+
+    .scroll-showcase__title {
+        font-size: 3.5rem;
+    }
+
+    .scroll-showcase__card {
+        height: 40rem;
+        padding: 1.5rem;
+    }
+
+    .scroll-showcase__screen {
+        padding: 1rem;
+    }
+
+    .editor__code {
+        font-size: 0.76rem;
+    }
+}
+
 /* About Section */
 .about-section {
     background: linear-gradient(135deg, rgba(26, 26, 46, 0.3) 0%, rgba(22, 33, 62, 0.3) 100%);

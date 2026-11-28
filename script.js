@@ -3,6 +3,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const navLinks = document.querySelectorAll('.nav-link');
 
     initBugGame();
+    initScrollShowcase();
 
     navLinks.forEach(link => {
         link.addEventListener('click', function(e) {
@@ -55,6 +56,55 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
 });
+
+// Vanilla port of Aceternity's ContainerScroll (framer-motion in the original).
+// Progress follows useScroll({ target }): 0 when the container's top enters
+// the bottom of the viewport, 1 when its bottom leaves the top. It maps to the
+// same ranges: tilt 20deg to 0, scale 1.05 to 1 (0.7 to 0.9 at 768px and
+// below), and the header lifts 100px.
+function initScrollShowcase() {
+    const container = document.querySelector('.scroll-showcase__container');
+    const header = document.querySelector('.scroll-showcase__header');
+    const card = document.querySelector('.scroll-showcase__card');
+
+    if (!container || !header || !card) {
+        return;
+    }
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let ticking = false;
+
+    function update() {
+        ticking = false;
+        const isMobile = window.innerWidth <= 768;
+        const [scaleFrom, scaleTo] = isMobile ? [0.7, 0.9] : [1.05, 1];
+
+        if (reducedMotion.matches) {
+            header.style.transform = 'none';
+            card.style.transform = `scale(${scaleTo})`;
+            return;
+        }
+
+        const rect = container.getBoundingClientRect();
+        const viewportHeight = window.innerHeight;
+        const progress = Math.min(Math.max((viewportHeight - rect.top) / (rect.height + viewportHeight), 0), 1);
+
+        header.style.transform = `translateY(${-100 * progress}px)`;
+        card.style.transform = `rotateX(${20 * (1 - progress)}deg) scale(${scaleFrom + (scaleTo - scaleFrom) * progress})`;
+    }
+
+    function requestUpdate() {
+        if (!ticking) {
+            ticking = true;
+            window.requestAnimationFrame(update);
+        }
+    }
+
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate);
+    reducedMotion.addEventListener('change', requestUpdate);
+    update();
+}
 
 function initBugGame() {
     const bugField = document.querySelector('.bug-field');
@@ -210,6 +260,8 @@ function isSafeBugPosition(position) {
         '.nav',
         '.bug-counter',
         '.hero-text',
+        '.scroll-showcase__header',
+        '.scroll-showcase__card',
         '.about-content',
         '.skills-grid',
         '.timeline',
