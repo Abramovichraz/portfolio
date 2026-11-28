@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-page: #f6f4f0;
+  --color-accent: #ff4829;
+  --color-ink: #171412;
+  --color-muted: #77716e;
+  --color-paper: #efe9df;
+  --font-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--color-page); color: var(--color-ink); font-family: var(--font-sans); }
+
+/* ---------- Elias hero adjustments for this portfolio ---------- */
+
+/*
+ * The hero is tuned for a 6-letter last name (MONROE). ABRAMOVICH is 1.58x wider in Inter Black, so it is set at
+ * 0.632 of the size (same width), and moved down by the height it lost so its baseline stays where the
+ * layout expects it.
+ */
+[data-slot='elias'].raz-hero { --raz-last: 0.632; }
+
+[data-slot='elias'].raz-hero .ea-name-last { font-size: calc(22.3cqw * var(--raz-last)); }
+
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
+  [data-slot='elias'].raz-hero .ea-name-last {
+    font-size: calc(225 * var(--ea-u) * var(--raz-last));
+    top: calc(var(--ea-last-top) + 164 * var(--ea-u) * (1 - var(--raz-last)) - 0.136em);
+  }
+}
+
+/* No portrait yet: drop the paper it stands on, and let the letter use the space the photo would take */
+[data-slot='elias'].raz-no-portrait .ea-figure::after { display: none; }
+
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
+  [data-slot='elias'].raz-no-portrait .ea-pad {
+    left: calc(340 * var(--ea-u));
+    width: calc(100% - 340 * var(--ea-u));
+  }
+
+  [data-slot='elias'].raz-no-portrait .ea-pad-inner {
+    padding-left: 0;
+    padding-right: calc(18 * var(--ea-u));
+  }
+}
