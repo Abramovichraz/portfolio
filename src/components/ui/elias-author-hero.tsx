@@ -17,7 +17,7 @@ import { createContext, Fragment, useCallback, useContext, useEffect, useId, use
 import type { PointerEvent as ReactPointerEvent, SVGProps } from 'react'
 import { animate, AnimatePresence, domAnimation, LazyMotion, m, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
 import type { MotionStyle, Transition } from 'motion/react'
-import { ArrowRightIcon, ArrowUpRightIcon } from 'lucide-react'
+import { ArrowRightIcon, ArrowUpRightIcon, CheckIcon } from 'lucide-react'
 
 // Joins the truthy class names; the block's classes are passed through untouched
 const cn = (...classes: Array< string | false | null | undefined >) => classes.filter(Boolean).join(' ')
@@ -43,7 +43,7 @@ export interface EliasBook {
   /** Topics listed next to the label */
   topics: string[]
   /** Which built-in pastel cover illustration to draw */
-  art: 'sunrise' | 'lamp' | 'path' | 'days'
+  art: 'terminal' | 'checklist' | 'bug' | 'pipeline' | 'sunrise' | 'lamp' | 'path' | 'days'
   /** Cover paper, cover type and spine colours (any CSS colour) */
   colors: { cover: string; type: string; spine: string }
   /** Eyebrow of the first page, e.g. "Chapter one" */
@@ -391,6 +391,72 @@ const AuthorCoverSunrise = (props: SVGProps< SVGSVGElement >) => {
 
 
 
+// QA cover art: drawn over the cover colour (no background of their own), in the lower half under the title
+
+// A terminal window with a passing test run
+const CoverTerminal = (props: SVGProps< SVGSVGElement >) => (
+  <svg viewBox='0 0 100 139' preserveAspectRatio='xMidYMid slice' aria-hidden {...props}>
+    <rect x='10' y='74' width='80' height='50' rx='3' fill='#010409' stroke='#2ea043' strokeOpacity='0.5' />
+    <circle cx='16' cy='80' r='1.6' fill='#ff5f56' />
+    <circle cx='21' cy='80' r='1.6' fill='#ffbd2e' />
+    <circle cx='26' cy='80' r='1.6' fill='#27c93f' />
+    <rect x='16' y='88' width='6' height='2.4' rx='1' fill='#3fb950' />
+    <rect x='25' y='88' width='40' height='2.4' rx='1' fill='#8b949e' />
+    <rect x='16' y='95' width='6' height='2.4' rx='1' fill='#3fb950' />
+    <rect x='25' y='95' width='32' height='2.4' rx='1' fill='#8b949e' />
+    <rect x='16' y='102' width='6' height='2.4' rx='1' fill='#3fb950' />
+    <rect x='25' y='102' width='46' height='2.4' rx='1' fill='#8b949e' />
+    <rect x='16' y='112' width='30' height='2.4' rx='1' fill='#3fb950' />
+    <rect x='48' y='111' width='3' height='4.4' fill='#3fb950' />
+  </svg>
+)
+
+// A checklist of test cases, all ticked but one in progress
+const CoverChecklist = (props: SVGProps< SVGSVGElement >) => (
+  <svg viewBox='0 0 100 139' preserveAspectRatio='xMidYMid slice' aria-hidden {...props}>
+    {[0, 1, 2, 3].map(row => (
+      <g key={row} transform={`translate(14 ${78 + row * 12})`}>
+        <rect width='8' height='8' rx='1.6' fill={row < 3 ? '#58a6ff' : 'none'} stroke='#58a6ff' strokeWidth='1.2' />
+        {row < 3 && <path d='M2 4.2l1.6 1.6L6.2 2.6' fill='none' stroke='#0d1117' strokeWidth='1.4' strokeLinecap='round' strokeLinejoin='round' />}
+        <rect x='13' y='2.8' width={[48, 36, 54, 30][row]} height='2.4' rx='1' fill='#8b949e' />
+      </g>
+    ))}
+  </svg>
+)
+
+// A bug caught in a target
+const CoverBug = (props: SVGProps< SVGSVGElement >) => (
+  <svg viewBox='0 0 100 139' preserveAspectRatio='xMidYMid slice' aria-hidden {...props}>
+    <circle cx='62' cy='98' r='26' fill='none' stroke='#a371f7' strokeOpacity='0.35' strokeWidth='1.2' />
+    <circle cx='62' cy='98' r='16' fill='none' stroke='#a371f7' strokeOpacity='0.6' strokeWidth='1.2' />
+    <path d='M62 66v10M62 120v10M30 98h10M84 98h10' stroke='#a371f7' strokeWidth='1.2' />
+    <g stroke='#e6edf3' strokeWidth='1.6' strokeLinecap='round'>
+      <path d='M55 92l-6-4M55 98h-7M55 104l-6 4M69 92l6-4M69 98h7M69 104l6 4M59 87l-3-5M65 87l3-5' />
+    </g>
+    <ellipse cx='62' cy='99' rx='8' ry='11' fill='#a371f7' />
+    <circle cx='62' cy='87' r='4.5' fill='#a371f7' />
+    <path d='M62 90v20' stroke='#1f1726' strokeWidth='1.2' />
+  </svg>
+)
+
+// A CI pipeline: build, test, deploy, the last step glowing
+const CoverPipeline = (props: SVGProps< SVGSVGElement >) => (
+  <svg viewBox='0 0 100 139' preserveAspectRatio='xMidYMid slice' aria-hidden {...props}>
+    <path d='M20 100h60' stroke='#d29922' strokeWidth='2' />
+    {[20, 50, 80].map((x, i) => (
+      <g key={x}>
+        <circle cx={x} cy='100' r={i === 2 ? 9 : 7} fill={i === 2 ? '#d29922' : '#2a1d12'} stroke='#d29922' strokeWidth='1.6' />
+        <path d={`M${x - 3} 100.2l2.2 2.2 4-4.4`} fill='none' stroke={i === 2 ? '#2a1d12' : '#d29922'} strokeWidth='1.6' strokeLinecap='round' strokeLinejoin='round' />
+      </g>
+    ))}
+    <rect x='12' y='116' width='16' height='2.4' rx='1' fill='#8b949e' />
+    <rect x='42' y='116' width='16' height='2.4' rx='1' fill='#8b949e' />
+    <rect x='70' y='116' width='20' height='2.4' rx='1' fill='#8b949e' />
+  </svg>
+)
+
+
+
 type InkButtonProps = {
   label: string
   icon?: 'right' | 'up-right'
@@ -735,13 +801,13 @@ const InkSplash = ({ onOpen }: InkSplashProps) => {
   return (
     <m.div
       aria-hidden
-      className='ea-splash bg-ea-ink fixed top-0 left-0 z-50 flex h-svh w-full flex-col'
+      className='ea-splash bg-ea-page fixed top-0 left-0 z-50 flex h-svh w-full flex-col'
       style={{ maskImage, WebkitMaskImage: maskImage }}
       onPointerDown={open}
     >
       <div className='ea-wrap flex h-19 shrink-0 items-center'>
         <m.p
-          className='text-ea-page/70 flex gap-[0.6em] text-[11px] font-medium tracking-[0.2em] uppercase'
+          className='text-ea-muted flex gap-[0.6em] text-[11px] font-medium tracking-[0.2em] uppercase'
           initial={{ opacity: 0 }}
           animate={tracing ? { opacity: 1 } : undefined}
           transition={{ delay: 0.2, duration: 0.8 }}
@@ -791,7 +857,7 @@ const InkSplash = ({ onOpen }: InkSplashProps) => {
             <text x={500} y={255} fontSize={firstSize} letterSpacing='0.02em' fill='var(--color-ea-accent)'>
               {NAME.first.toUpperCase()}
             </text>
-            <text x={500} y={424} fontSize={lastSize} letterSpacing='0.02em' fill='var(--color-ea-page)'>
+            <text x={500} y={424} fontSize={lastSize} letterSpacing='0.02em' fill='var(--color-ea-ink)'>
               {NAME.last.toUpperCase()}
             </text>
           </g>
@@ -800,7 +866,7 @@ const InkSplash = ({ onOpen }: InkSplashProps) => {
             <text x={500} y={255} fontSize={firstSize} letterSpacing='0.02em' fill='var(--color-ea-accent)'>
               {NAME.first.toUpperCase()}
             </text>
-            <text x={500} y={424} fontSize={lastSize} letterSpacing='0.02em' fill='var(--color-ea-page)'>
+            <text x={500} y={424} fontSize={lastSize} letterSpacing='0.02em' fill='var(--color-ea-ink)'>
               {NAME.last.toUpperCase()}
             </text>
           </g>
@@ -1065,10 +1131,11 @@ const pad = (value: number) => String(value).padStart(2, '0')
 
 type EnvelopeProps = { date: string }
 
+const PIPELINE = ['Build', 'Test', 'Deploy']
+
 /**
- * The envelope from the back, built in code, and the sealing in four beats: the letter slides down into the
- * pocket, the flap swings shut over it, the orange wax seal is pressed, and the postmark for the day it opens
- * is stamped on the bottom fold
+ * Once a run passes, the release goes through the pipeline: each stage lights up in turn with its check, the
+ * line between them fills, and a "shipped" postmark with the date is stamped on the card. The seal is the tag.
  */
 const Envelope = ({ date }: EnvelopeProps) => {
   // Hooks
@@ -1080,38 +1147,43 @@ const Envelope = ({ date }: EnvelopeProps) => {
     reduceMotion ? { duration: 0 } : { delay, duration, ease: EASE }
 
   return (
-    <span aria-hidden className='ea-envelope'>
-      {/* The letter, behind the folds and in front of the envelope's back, so it disappears into the pocket */}
-      <m.span
-        className='ea-envelope-letter'
-        initial={{ transform: 'translateY(-78%)' }}
-        animate={{ transform: 'translateY(6%)' }}
-        transition={timing(0.2, 1.05)}
-      />
-      <span className='ea-envelope-side ea-envelope-left' />
-      <span className='ea-envelope-side ea-envelope-right' />
-      <span className='ea-envelope-bottom' />
-      <m.span
-        className='ea-envelope-flap'
-        initial={{ transform: 'rotateX(180deg)', opacity: 0 }}
-        animate={{ transform: 'rotateX(0deg)', opacity: 1 }}
-        transition={timing(1.2, 0.95)}
-      >
-        <span className='ea-envelope-flap-shape' />
-      </m.span>
-      <m.span
-        className='ea-wax-seal font-ea-display'
-        initial={{ transform: 'scale(2.2)', opacity: 0 }}
-        animate={{ transform: 'scale(1)', opacity: 1 }}
-        transition={timing(2.25, 0.55)}
-      >
-        {LETTER.seal}
-      </m.span>
+    <span aria-hidden className='ea-pipeline'>
+      <span className='ea-pipeline-head'>
+        <span className='ea-pipeline-branch'>main</span>
+        <span>{LETTER.seal}</span>
+      </span>
+      <span className='ea-pipeline-track'>
+        {PIPELINE.map((stage, index) => (
+          <Fragment key={stage}>
+            {index > 0 && (
+              <m.span
+                className='ea-pipeline-line'
+                initial={{ transform: 'scaleX(0)' }}
+                animate={{ transform: 'scaleX(1)' }}
+                transition={timing(0.35 + index * 0.7 - 0.4, 0.4)}
+              />
+            )}
+            <span className='ea-pipeline-step'>
+              <span className='ea-pipeline-dot'>
+                <m.span
+                  className='ea-pipeline-fill'
+                  initial={{ transform: 'scale(0)' }}
+                  animate={{ transform: 'scale(1)' }}
+                  transition={timing(0.35 + index * 0.7, 0.35)}
+                >
+                  <CheckIcon strokeWidth={3} />
+                </m.span>
+              </span>
+              <span className='ea-pipeline-label'>{stage}</span>
+            </span>
+          </Fragment>
+        ))}
+      </span>
       <m.span
         className='ea-postmark'
         initial={{ transform: 'scale(1.7) rotate(-34deg)', opacity: 0 }}
         animate={{ transform: 'scale(1) rotate(-12deg)', opacity: 1 }}
-        transition={timing(2.75, 0.55)}
+        transition={timing(2.6, 0.55)}
       >
         <span>{LETTER.postmark}</span>
         <span className='ea-postmark-date'>{date}</span>
@@ -1208,12 +1280,15 @@ const TomorrowLetter = () => {
             <m.div
               key={`sheet-${index}`}
               className='ea-letter-sheet'
-              initial={{ opacity: 0, transform: 'translateY(28px) rotate(-1.4deg)' }}
-              animate={{ opacity: 1, transform: 'translateY(0px) rotate(-1.4deg)' }}
-              exit={{ opacity: 0, transform: 'translateY(40px) scale(0.94) rotate(-1.4deg)' }}
+              initial={{ opacity: 0, transform: 'translateY(28px)' }}
+              animate={{ opacity: 1, transform: 'translateY(0px)' }}
+              exit={{ opacity: 0, transform: 'translateY(40px) scale(0.94)' }}
               transition={swap}
             >
-              <p className='ea-letter-eyebrow'>{LETTER.eyebrow}</p>
+              <p className='ea-letter-eyebrow'>
+                <span aria-hidden className='ea-term-dots' />
+                {LETTER.eyebrow}
+              </p>
               <span className={cn('ea-letter-stamp', finished && 'is-ready', stage === 'pressing' && 'is-pressed')}>
                 {LETTER.stamp}
               </span>
@@ -1256,7 +1331,7 @@ const TomorrowLetter = () => {
 
 
 // Each book's pastel cover illustration, by the art name its entry in BOOKS gives
-const COVER_ART = { sunrise: AuthorCoverSunrise, lamp: AuthorCoverLamp, path: AuthorCoverPath, days: AuthorCoverDays }
+const COVER_ART = { terminal: CoverTerminal, checklist: CoverChecklist, bug: CoverBug, pipeline: CoverPipeline, sunrise: AuthorCoverSunrise, lamp: AuthorCoverLamp, path: AuthorCoverPath, days: AuthorCoverDays }
 
 const TURN_SPRING = { stiffness: 160, damping: 20, mass: 0.7 }
 
@@ -1828,11 +1903,14 @@ const FILL = { width: '100%' } as const
 const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the component */
 [data-slot='elias'],
 .ea-hero {
-  --color-ea-page: #f6f4f0;
-  --color-ea-accent: #ff4829;
-  --color-ea-ink: #171412;
-  --color-ea-muted: #77716e;
-  --color-ea-paper: #efe9df;
+  --color-ea-page: #0d1117;
+  --color-ea-accent: #3fb950;
+  --color-ea-ink: #e6edf3;
+  --color-ea-muted: #8b949e;
+  --color-ea-paper: #161b22;
+  --color-ea-line: #30363d;
+  --color-ea-term: #010409;
+  color-scheme: dark;
 
   --font-ea-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-ea-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
@@ -2132,7 +2210,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   height: 44px;
   padding-inline: 20px 5px;
   overflow: hidden;
-  border: 1px solid rgb(23 20 18 / 0.4);
+  border: 1px solid color-mix(in srgb, var(--color-ea-ink) 35%, transparent);
   border-radius: 999px;
   color: var(--color-ea-ink);
   font-size: 12.5px;
@@ -2434,9 +2512,32 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
 .ea-letter-sheet {
   padding: 24px 22px 18px;
-  border-radius: 4px;
-  background: #fbf9f5;
-  box-shadow: 0 18px 40px -18px rgb(23 20 18 / 0.45);
+  border: 1px solid var(--color-ea-line);
+  border-radius: 8px;
+  background: var(--color-ea-term);
+  box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.8);
+}
+
+/* The window's three traffic-light dots, in front of the file name */
+.ea-term-dots {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 46px;
+  vertical-align: -1px;
+  border-radius: 50%;
+  background: #ff5f56;
+  box-shadow: 16px 0 #ffbd2e, 32px 0 #27c93f;
+}
+
+.ea-letter-eyebrow {
+  letter-spacing: 0.08em !important;
+  text-transform: none !important;
+  font-family: var(--font-ea-mono);
+}
+
+.ea-letter-greeting {
+  color: var(--color-ea-muted) !important;
 }
 
 .ea-letter-eyebrow {
@@ -2570,138 +2671,114 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   padding-right: 0;
 }
 
-/**
- * The envelope from the back: paper body, two side folds and a bottom fold meeting under a top flap that is
- * hinged at the top edge. Sized in its own width (cqw) so the seal and postmark keep their proportions.
- */
-.ea-envelope {
+/* The deploy pipeline card: three stages joined by a line that fills, and a postmark for the release */
+.ea-pipeline {
   position: relative;
-  display: block;
-  width: min(100%, 320px);
-  aspect-ratio: 1.62;
-  border-radius: 6px;
-  background: #e6dccb;
-  box-shadow:
-    0 22px 40px -22px rgb(23 20 18 / 0.55),
-    0 2px 6px -2px rgb(23 20 18 / 0.18);
-  container-type: inline-size;
-  perspective: 900px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  width: min(100%, 360px);
+  padding: 18px 20px 76px;
+  border: 1px solid var(--color-ea-line);
+  border-radius: 8px;
+  background: var(--color-ea-term);
+  box-shadow: 0 22px 40px -22px rgb(0 0 0 / 0.8);
+  font-family: var(--font-ea-mono);
+  text-align: left;
 }
 
-.ea-envelope > span {
-  position: absolute;
+.ea-pipeline-head {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-ea-muted);
+  font-size: 12px;
 }
 
-/* The letter being packed: a folded sheet with a few typed lines, slid down behind the folds */
-.ea-envelope-letter {
-  inset: 6% 7% auto;
-  height: 86%;
-  border-radius: 3px;
-  background:
-    repeating-linear-gradient(to bottom, transparent 0 9cqw, rgb(23 20 18 / 0.22) 9cqw 9.6cqw) 12% 22% / 62% 40%
-      no-repeat,
-    #fbf9f5;
-  box-shadow: 0 2px 6px rgb(23 20 18 / 0.15);
+.ea-pipeline-branch::before {
+  content: '⎇ ';
+  color: var(--color-ea-accent);
 }
 
-.ea-envelope-side {
-  inset: 0;
-  border-radius: 6px;
-  background: #ece3d4;
+.ea-pipeline-track {
+  display: flex;
+  align-items: flex-start;
 }
 
-.ea-envelope-left {
-  clip-path: polygon(0 0, 52% 56%, 0 100%);
+.ea-pipeline-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
 }
 
-.ea-envelope-right {
-  clip-path: polygon(100% 0, 48% 56%, 100% 100%);
+.ea-pipeline-dot {
+  position: relative;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--color-ea-line);
+  border-radius: 50%;
 }
 
-.ea-envelope-bottom {
-  inset: 0;
-  border-radius: 6px;
-  background: #f4eee4;
-  clip-path: polygon(0 100%, 50% 47%, 100% 100%);
-}
-
-/* The flap's soft shadow comes from a filter on its wrapper, since a clip-path would cut a box-shadow off */
-.ea-envelope-flap {
-  inset: 0 0 auto;
-  height: 60%;
-  filter: drop-shadow(0 3px 3px rgb(23 20 18 / 0.18));
-  transform-origin: top center;
-}
-
-.ea-envelope-flap-shape {
-  position: absolute;
-  inset: 0;
-  border-radius: 6px 6px 0 0;
-  background: linear-gradient(to bottom, #ddd0bb, #e3d7c4);
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-}
-
-/* The wax seal, pressed where the flap's tip meets the folds: a slightly domed disc with a raised rim */
-.ea-wax-seal {
-  top: 60%;
-  left: 50%;
+.ea-pipeline-fill {
   display: grid;
   place-items: center;
-  width: 17cqw;
-  aspect-ratio: 1;
-  margin: -8.5cqw 0 0 -8.5cqw;
+  margin: -2px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #ff7457, var(--color-ea-accent) 55%, #c9361c);
-  box-shadow:
-    0 3px 6px rgb(23 20 18 / 0.3),
-    inset 0 0 0 0.9cqw rgb(255 255 255 / 0.16);
-  color: rgb(246 244 240 / 0.9);
-  font-size: 7.5cqw;
-  font-weight: 900;
-  line-height: 1;
+  background: var(--color-ea-accent);
+  color: var(--color-ea-term);
 }
 
-/* A round postmark on the bottom fold, with cancellation bars running off to its left */
+.ea-pipeline-fill svg {
+  width: 55%;
+  height: 55%;
+}
+
+.ea-pipeline-label {
+  color: var(--color-ea-ink);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ea-pipeline-line {
+  flex: 1;
+  height: 2px;
+  margin: 16px 6px 0;
+  background: var(--color-ea-accent);
+  transform-origin: left center;
+}
+
+/* A round postmark in the corner, with cancellation bars running off to its left */
 .ea-postmark {
-  right: 7%;
-  bottom: 9%;
+  position: absolute;
+  right: 18px;
+  bottom: -26px;
   display: grid;
   place-items: center;
   align-content: center;
-  width: 23cqw;
+  width: 86px;
   aspect-ratio: 1;
-  border: 0.5cqw solid var(--color-ea-accent);
+  border: 2px solid var(--color-ea-accent);
   border-radius: 50%;
+  background: var(--color-ea-term);
   color: var(--color-ea-accent);
-  font-size: 2.6cqw;
+  font-size: 10px;
   font-weight: 700;
   line-height: 1.35;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  opacity: 0.88;
 }
 
 .ea-postmark::before {
   content: '';
   position: absolute;
-  inset: 7%;
-  border: 0.25cqw solid currentColor;
+  inset: 6%;
+  border: 1px solid currentColor;
   border-radius: 50%;
 }
 
-.ea-postmark::after {
-  content: '';
-  position: absolute;
-  top: 30%;
-  right: 100%;
-  width: 26cqw;
-  height: 40%;
-  background: repeating-linear-gradient(to bottom, currentColor 0 0.4cqw, transparent 0.4cqw 2.2cqw);
-  opacity: 0.7;
-}
-
 .ea-postmark-date {
-  font-family: var(--font-ea-mono);
   font-weight: 400;
   letter-spacing: 0.04em;
 }
@@ -2862,7 +2939,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
   .ea-letter-sheet {
     padding: calc(24 * var(--ea-u)) calc(26 * var(--ea-u)) calc(18 * var(--ea-u));
-    border-radius: 4px 4px 0 0;
+    border-radius: 8px 8px 0 0;
   }
 
   .ea-letter-eyebrow,
@@ -2888,8 +2965,8 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     font-size: max(14px, 18 * var(--ea-u));
   }
 
-  .ea-envelope {
-    width: min(100%, 330 * var(--ea-u));
+  .ea-pipeline {
+    width: min(100%, 380 * var(--ea-u));
   }
 
   /**
@@ -3145,7 +3222,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 }
 
 .ea-book-page-chapter {
-  color: var(--color-ea-accent);
+  color: #1a7f37;
   font-size: 3cqh;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -3212,7 +3289,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 }
 
 .ea-book-inside-title {
-  color: var(--color-ea-ink);
+  color: #171412;
   font-size: 8cqh;
   font-weight: 900;
   line-height: 0.95;

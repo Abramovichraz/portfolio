@@ -21,8 +21,8 @@ const PROJECTS: NonNullable< EliasProps['books'] > = [
     title: 'eBay QA Automation',
     coverLines: ['eBay', 'QA auto-', 'mation'],
     topics: ['Playwright', 'Selenium', 'AI'],
-    art: 'lamp',
-    colors: { cover: '#d3e3d2', type: '#171412', spine: '#8fb59a' },
+    art: 'terminal',
+    colors: { cover: '#0f2418', type: '#e6edf3', spine: '#3fb950' },
     chapter: 'Case study',
     chapterTitle: 'Tests that write themselves',
     text: 'An end-to-end automation framework for eBay flows, with AI-assisted test generation and execution that turns new scenarios into runnable suites in minutes.'
@@ -32,8 +32,8 @@ const PROJECTS: NonNullable< EliasProps['books'] > = [
     title: 'Wikipedia Playwright Tests',
     coverLines: ['Wiki-', 'pedia', 'Play-', 'wright'],
     topics: ['Playwright', 'E2E', 'Web'],
-    art: 'path',
-    colors: { cover: '#e2daf0', type: '#171412', spine: '#b4a6d8' },
+    art: 'checklist',
+    colors: { cover: '#111a2e', type: '#e6edf3', spine: '#58a6ff' },
     chapter: 'Case study',
     chapterTitle: 'Every path, every browser',
     text: 'End-to-end tests for core Wikipedia journeys, built on Playwright for reliability and broad browser coverage, ready to run in CI on every change.'
@@ -43,8 +43,8 @@ const PROJECTS: NonNullable< EliasProps['books'] > = [
     title: 'Rule Engine Migration',
     coverLines: ['Rule', 'engine', 'migra-', 'tion'],
     topics: ['C#', 'Selenium', 'Backend'],
-    art: 'days',
-    colors: { cover: '#d3e6f1', type: '#171412', spine: '#a3c8de' },
+    art: 'pipeline',
+    colors: { cover: '#2a1d12', type: '#e6edf3', spine: '#d29922' },
     chapter: 'Case study',
     chapterTitle: 'Legacy to C#, safely',
     text: 'Led the QA lifecycle for a mission-critical rule engine migrated from legacy code to C#, catching the edge cases that hide in high-scale backend systems.'
@@ -54,8 +54,8 @@ const PROJECTS: NonNullable< EliasProps['books'] > = [
     title: 'AI-Driven Test Strategy',
     coverLines: ['AI-', 'driven', 'testing'],
     topics: ['ChatGPT', 'Claude', 'Gemini'],
-    art: 'sunrise',
-    colors: { cover: '#f8dccb', type: '#171412', spine: '#ff9f80' },
+    art: 'bug',
+    colors: { cover: '#1f1726', type: '#e6edf3', spine: '#a371f7' },
     chapter: 'Case study',
     chapterTitle: 'Faster regression cycles',
     text: 'Using LLMs to generate test cases for complex backend scenarios and to speed up bug investigation, while owning every production release approval.'
@@ -108,7 +108,7 @@ const REPOS = [
 
 const SectionTitle = ({ kicker, title }: { kicker: string; title: string }) => (
   <div className='mb-10 flex flex-col gap-3 md:mb-14'>
-    <p className='text-accent text-[11px] font-semibold tracking-[0.24em] uppercase'>{kicker}</p>
+    <p className='text-accent font-mono text-sm'>{`// ${kicker.toLowerCase()}`}</p>
     <h2 className='font-display text-[clamp(40px,7vw,88px)] leading-[0.9] font-black tracking-[-0.02em] uppercase'>{title}</h2>
   </div>
 )
@@ -142,20 +142,21 @@ export default function App() {
         books={PROJECTS}
         bookCard={{ href: '#projects', open: 'Open', close: 'Close and show the next project', folio: 'QA' }}
         letter={{
-          eyebrow: 'A test plan for tomorrow',
-          greeting: 'Dear tomorrow,',
-          stamp: 'Approve release',
+          eyebrow: 'release.spec.ts',
+          greeting: '$ npx playwright test --grep @release',
+          stamp: 'All passed',
           postmark: 'Shipped',
-          seal: 'R',
-          sealing: 'Approved for release',
+          seal: 'v2.4.0',
+          sealing: 'Deployed to production',
           messages: [
-            'I will automate the regression suite before anyone asks for it.',
-            'I will find the edge case, write it down, and make sure it never comes back.',
-            'I will let AI draft the test cases and keep the judgment for myself.',
-            'I will only sign off on a release I would deploy on a Friday.'
+            '✓ checkout › pays with a saved card\n✓ checkout › rejects an expired card\n✓ api › POST /orders returns 201\n\n3 passed (4.1s)',
+            '✓ rules › legacy and C# engines agree\n✓ crm › sync recovers after a retry\n\n2 passed (12.8s)',
+            '✓ ai › generated cases cover every branch\n✓ bigquery › totals match the source\n\n2 passed (6.3s)',
+            '✓ smoke › production is up and healthy\n✓ release › safe to deploy on a Friday\n\n2 passed (1.9s)'
           ],
-          counter: 'Build'
+          counter: 'Run'
         }}
+        motion={{ cursor: { readLabel: 'Open' } }}
         socialLinks={[
           { label: 'LinkedIn', href: LINKEDIN },
           { label: 'GitHub', href: GITHUB },
@@ -176,7 +177,7 @@ export default function App() {
             </div>
             <ul className='grid content-end gap-4'>
               {VALUES.map(({ icon: Icon, title, text }) => (
-                <li key={title} className='bg-paper flex gap-5 rounded-xl p-6'>
+                <li key={title} className='bg-paper flex gap-5 rounded-xl border border-ink/10 p-6'>
                   <span className='bg-accent text-page grid size-11 shrink-0 place-items-center rounded-full'>
                     <Icon className='size-5' />
                   </span>
@@ -194,7 +195,7 @@ export default function App() {
           <SectionTitle kicker='Experience' title='Where I test' />
           <ol className='grid gap-6'>
             {EXPERIENCE.map(job => (
-              <li key={job.company} className='grid gap-6 rounded-xl border border-ink/10 p-6 md:grid-cols-[280px_1fr] md:p-10'>
+              <li key={job.company} className='bg-paper grid gap-6 rounded-xl border border-ink/10 p-6 md:grid-cols-[280px_1fr] md:p-10'>
                 <div>
                   <p className='text-accent font-mono text-sm'>{job.period}</p>
                   <h3 className='font-display mt-3 text-3xl leading-none font-black uppercase'>{job.company}</h3>
@@ -227,7 +228,7 @@ export default function App() {
                 href={repo.href}
                 target='_blank'
                 rel='noreferrer'
-                className='group bg-paper flex flex-col gap-5 rounded-xl p-8 transition-colors hover:bg-ink hover:text-page'
+                className='group bg-paper flex flex-col gap-5 rounded-xl border border-ink/10 p-8 transition-colors hover:border-accent'
               >
                 <div className='flex items-start justify-between gap-4'>
                   <FolderGit2 className='size-6' />
@@ -236,7 +237,7 @@ export default function App() {
                   </span>
                 </div>
                 <h3 className='font-display text-3xl leading-none font-black uppercase'>{repo.name}</h3>
-                <p className='text-muted leading-relaxed group-hover:text-page/70'>{repo.text}</p>
+                <p className='text-muted leading-relaxed'>{repo.text}</p>
                 <ul className='mt-auto flex flex-wrap gap-2'>
                   {repo.tags.map(tag => (
                     <li key={tag} className='rounded-full border border-current/25 px-3 py-1 font-mono text-xs'>
@@ -257,7 +258,7 @@ export default function App() {
                 <p className='text-accent mb-4 text-[11px] font-semibold tracking-[0.2em] uppercase'>{group}</p>
                 <ul className='flex flex-wrap gap-2'>
                   {items.map(item => (
-                    <li key={item} className='rounded-full border border-ink/15 px-3.5 py-1.5 text-[15px]'>
+                    <li key={item} className='bg-paper rounded-md border border-ink/15 px-3 py-1.5 font-mono text-[13px]'>
                       {item}
                     </li>
                   ))}
@@ -267,10 +268,10 @@ export default function App() {
           </div>
         </section>
 
-        <section id='contact' className='bg-ink text-page'>
+        <section id='contact' className='bg-paper text-ink border-t border-ink/10'>
           <div className='mx-auto grid w-[min(100%-32px,1440px)] gap-12 py-20 sm:w-[min(100%-48px,1440px)] md:py-28 lg:w-[min(100%-80px,1440px)] lg:grid-cols-2'>
             <div>
-              <p className='text-accent text-[11px] font-semibold tracking-[0.24em] uppercase'>Contact</p>
+              <p className='text-accent font-mono text-sm'>// contact</p>
               <h2 className='font-display mt-3 text-[clamp(44px,8vw,112px)] leading-[0.88] font-black tracking-[-0.02em] uppercase'>
                 Let&rsquo;s ship it <span className='text-accent'>clean.</span>
               </h2>
@@ -292,18 +293,18 @@ export default function App() {
                 return (
                   <li key={label}>
                     {href ? (
-                      <a href={href} className='flex items-center gap-4 border-b border-page/15 py-4 transition-colors hover:text-accent'>
+                      <a href={href} className='flex items-center gap-4 border-b border-ink/15 py-4 transition-colors hover:text-accent'>
                         {content}
                       </a>
                     ) : (
-                      <p className='flex items-center gap-4 border-b border-page/15 py-4'>{content}</p>
+                      <p className='flex items-center gap-4 border-b border-ink/15 py-4'>{content}</p>
                     )}
                   </li>
                 )
               })}
             </ul>
           </div>
-          <footer className='mx-auto flex w-[min(100%-32px,1440px)] flex-wrap items-center justify-between gap-4 border-t border-page/15 py-8 text-sm text-page/60 sm:w-[min(100%-48px,1440px)] lg:w-[min(100%-80px,1440px)]'>
+          <footer className='mx-auto flex w-[min(100%-32px,1440px)] flex-wrap items-center justify-between gap-4 border-t border-ink/15 py-8 text-sm text-muted sm:w-[min(100%-48px,1440px)] lg:w-[min(100%-80px,1440px)]'>
             <span>© {new Date().getFullYear()} Raz Abramovich</span>
             <a href='./classic/' className='flex items-center gap-2 hover:text-accent'>
               <Rocket className='size-4' /> Classic version, with the bug hunt game
